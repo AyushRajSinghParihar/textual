@@ -15,7 +15,7 @@ One of the things I love about mathematics is that you can solve a problem just 
 That is a perfectly valid strategy for solving a problem.
 The only thing you need to do after guessing the answer is to prove that your guess is correct.
 
-I used this strategy, to some success, to display spinners and indeterminate progress bars from [Rich](github.com/textualize/rich) in [Textual](https://github.com/textualize/textual).
+I used this strategy, to some success, to display spinners and indeterminate progress bars from [Rich](https://github.com/textualize/rich) in [Textual](https://github.com/textualize/textual).
 
 <!-- more -->
 

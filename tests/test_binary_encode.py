@@ -83,8 +83,23 @@ def test_dump_invalid_type(data):
         dump(data)
 
 
+def test_dump_invalid_type_message() -> None:
+    """Unsupported values should appear in the TypeError message.
+
+    Regression test for #6817 https://github.com/Textualize/textual/issues/6817
+    """
+    with pytest.raises(TypeError, match=r"^Can't encode 1\.5$"):
+        dump(1.5)
+
+
 def test_load_wrong_type():
     with pytest.raises(TypeError):
         load(None)
     with pytest.raises(TypeError):
         load("foo")
+
+
+def test_load_truncated_bytes_message() -> None:
+    """Truncated payloads should name the bytes that were actually read."""
+    with pytest.raises(DecodeError, match=r"Missing bytes in b'hello'"):
+        load(b"100:hello")

@@ -160,7 +160,7 @@ def dump(data: object) -> bytes:
         try:
             decoder = ENCODERS[type(datum)]
         except KeyError:
-            raise TypeError("Can't encode {datum!r}") from None
+            raise TypeError(f"Can't encode {datum!r}") from None
         return decoder(datum)
 
     return encode(data)
@@ -222,7 +222,7 @@ def load(encoded: bytes) -> object:
         nonlocal position
         bytes_data = encoded[position : position + size]
         if len(bytes_data) != size:
-            raise DecodeError(b"Missing bytes in {bytes_data!r}")
+            raise DecodeError(f"Missing bytes in {bytes_data!r}")
         position += size
         return bytes_data
 
